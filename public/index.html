@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Why are they mad?</title>
+<meta name="description" content="Work out why someone is upset with you, and what to say next.">
+<meta name="theme-color" content="#170907">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#170907;--ink:#fff3ea;--dim:#d0a99d;--line:#55302a;--card:#28110d;--a:#ffc062;--b:#e06a2c;--hot:#210a06}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:balance}h1{font-size:clamp(38px,10vw,56px);line-height:1.02;letter-spacing:-.03em}h2{font-size:32px;line-height:1.08;letter-spacing:-.02em}h3{font-size:20px;line-height:1.25}
+h1,h2,h3{font-weight:700}h1:focus,h2:focus{outline:none}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;transition:transform .15s,background .2s,border-color .2s}button:active{transform:scale(.95)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}.dim{color:var(--dim)}
+.main{background:var(--ink);color:var(--hot);border:0;border-radius:99px;padding:14px 30px;font-weight:700}.main:disabled{opacity:.5}
+.link{background:none;border:0;color:var(--dim);padding:8px 4px;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#app{min-height:100%;max-width:1080px;margin:auto;padding:16px 20px 32px;display:grid;grid-template-rows:auto auto 1fr;gap:4px}
+nav{display:flex;align-items:center;gap:14px;height:44px}nav button{background:none;border:0;padding:0 8px 0 0;color:var(--dim)}
+#bar{flex:1;display:flex;gap:6px}#bar i{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}#bar i::before{content:"";display:block;height:100%;width:0;background:var(--a);transition:width .5s}#bar i.on::before{width:100%}
+#stage{position:relative;display:grid;place-items:center;isolation:isolate}
+#stage::before{content:"";position:absolute;z-index:-1;width:min(620px,100vw);aspect-ratio:1;background:radial-gradient(closest-side,var(--b),transparent);opacity:.42;pointer-events:none}
+#orb{width:min(74vw,38vh,340px);min-width:190px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;transition:width .5s cubic-bezier(.3,1.3,.5,1);overflow:visible;display:block}
+#orb:active{cursor:grabbing}.small #orb{width:150px;min-width:0}.small #stage{height:172px;overflow:visible}
+.pop{animation:pop .45s}@keyframes pop{30%{transform:scale(1.07,.93)}60%{transform:scale(.96,1.04)}}
+.think #orb{animation:br 1.4s ease-in-out infinite}@keyframes br{50%{transform:scale(1.08)}}
+#panel{position:relative;padding-top:12px}.step{display:grid;gap:18px;align-content:start;animation:in .45s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+@media(min-width:860px){#app{grid-template:auto 1fr/1fr 1fr;column-gap:56px}nav{grid-column:1/-1}#stage,.small #stage{height:auto;align-self:start;position:sticky;top:12vh}#orb,.small #orb{width:min(380px,60vh)}#panel{align-self:center;padding-bottom:6vh}}
+</style>
+<div id="app">
+<nav><button id="back" hidden>Back</button><div id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div></nav>
+<div id="stage"><svg id="orb" viewBox="0 0 300 300" aria-hidden="true"><defs>
+<radialGradient id="g" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".16" style="stop-color:var(--a)"/><stop offset=".95" style="stop-color:var(--b)"/></radialGradient></defs>
+<path id="blob" fill="url(#g)"/><g id="face" fill="#210a06"><g id="eyes"><ellipse cx="112" cy="145" rx="13" ry="19"/><ellipse cx="188" cy="145" rx="13" ry="19"/><circle cx="108" cy="137" r="4.5" fill="#fff"/><circle cx="184" cy="137" r="4.5" fill="#fff"/></g>
+<g fill="none" stroke="#210a06" stroke-width="11" stroke-linecap="round"><path id="bl"/><path id="br"/><path id="mouth"/></g></g></svg></div>
+<main id="panel">
+
+<style>
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#ffd98a,#ff9a52,#ff4a3d)}input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#ffd98a,#ff9a52,#ff4a3d)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--ink);border:7px solid var(--b)}input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:7px solid var(--b)}
+#lvlt{font-weight:700;font-size:22px;color:var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:10px 20px}.chips button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--hot);font-weight:500}
+textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:20px;background:var(--card);padding:16px 18px;resize:vertical}textarea::placeholder{color:var(--dim)}textarea:focus{outline:none;border-color:var(--a)}
+</style>
+<section class="step" data-s="0"><h1 tabindex="-1">Why are they mad?</h1><p class="dim">Drag the face to show how mad they seem.</p><div><p id="lvlt" aria-live="polite"></p><input type="range" id="lvl" min="1" max="5" step=".05" aria-label="How mad they seem"></div><div class="row"><button class="main next">Start</button><button class="link" id="ex">Show me an example</button></div></section>
+<section class="step" data-s="1" hidden><h2 tabindex="-1">Who is it?</h2><div class="chips" id="who"></div><div><button class="main next">Next</button></div></section>
+<section class="step" data-s="2" hidden><h2 tabindex="-1">How are they acting?</h2><p class="dim">Pick as many as you like.</p><div class="chips" id="act"></div><div><button class="main next">Next</button></div></section>
+<section class="step" data-s="3" hidden><h2 tabindex="-1"><label for="story">What happened lately?</label></h2><textarea id="story" maxlength="3000" placeholder="Last conversation, plans, anything you said, forgot or did differently"></textarea><div><button class="main" id="go">Find the reasons</button></div><p id="msg" role="status"></p><p class="fine">What you write is sent to Claude to find the reasons. This app doesn't save it, so leave out full names.</p></section>
+
+<style>
+#deck{position:relative;display:grid;margin-bottom:26px;touch-action:pan-y}
+.c{grid-area:1/1;background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:24px;min-height:290px;display:flex;flex-direction:column;gap:12px;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .4s cubic-bezier(.2,1.2,.4,1),opacity .3s}
+.c.drag{transition:none}.c h3{font-size:25px;line-height:1.12;letter-spacing:-.01em}.c .ask{margin-top:auto;border-top:1.5px solid var(--line);padding-top:14px}
+.like{display:flex;gap:10px;align-items:center;color:var(--a);font-weight:500;font-size:15px}.like i{width:26px;height:6px;border-radius:6px;background:var(--line)}.like i.f{background:var(--a)}.like span{margin-right:6px}
+.tag{position:absolute;top:18px;right:20px;font-weight:700;background:var(--ink);color:var(--hot);border-radius:99px;padding:4px 14px;opacity:0}
+#pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}#pick button{border-radius:99px;border:1.5px solid var(--line);background:none;font-weight:500;min-height:52px}#pick #yes{background:var(--a);border-color:var(--a);color:var(--hot);font-weight:700}
+#done{background:var(--card);border-radius:28px;padding:24px;display:grid;gap:14px}#done li{margin-bottom:12px}#done ul{margin:0;padding:0;list-style:none}#done b{display:block}
+#more{display:grid;gap:26px;margin-top:14px}.say{background:var(--a);color:var(--hot);border-radius:24px 24px 24px 6px;padding:18px 20px;font-size:19px;font-weight:500;white-space:pre-wrap;margin-top:12px;text-wrap:wrap}
+#safe{background:var(--ink);color:var(--hot);padding:16px 20px;border-radius:20px}.fine{font-size:14px;color:var(--dim)}
+</style>
+<section class="step" data-s="4" hidden><p id="safe" hidden></p><h2 tabindex="-1" id="sum"></h2><p id="src" class="fine"></p>
+<div id="play"><p class="dim" style="margin-bottom:14px" id="hint">Swipe right if it could be it, left if not.</p><div id="deck"></div><div id="pick"><button id="nope">Not this</button><button id="yes">Could be</button></div></div>
+<div id="done" hidden><h3 id="dt"></h3><ul id="dl"></ul><div class="row"><button class="main" id="again">Try other reasons</button></div><p id="msg2" role="status"></p></div>
+<div><button class="link" id="undo" hidden>Undo last card</button></div>
+<div id="more"><div><h3>Something you could send</h3><p class="say" id="say"></p><button class="link" id="copy">Copy message</button></div>
+<div><h3>Best avoided right now</h3><p class="dim" id="avoid" style="margin-top:6px"></p></div><div id="other"><h3>It might not be about you</h3><p class="dim" id="ot" style="margin-top:6px"></p></div>
+<p class="fine">These are guesses from your side of the story. Only they know the real reason, so ask before you apologise for the wrong thing.</p><div><button class="link" id="new">Start over</button></div></div>
+</section></main></div>
+
+<script>{
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
+const WHO=['Partner','Friend','Parent','Sibling','Colleague','Boss','Someone else'];
+const ACT=['Short replies','Not replying','Says "I\'m fine"','Sarcastic','Avoiding me','Cold in person','Snapping at me','Told me they\'re upset'];
+const LV=['','A bit off','Annoyed','Clearly mad','Very mad','Furious'];
+const fresh=()=>({who:'',act:[],lvl:2,story:'',res:null,done:[],ruled:[],step:0});
+let s=fresh(),busy=false;
+const ask=async()=>{const r=await fetch('/api/reasons',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({who:s.who,act:s.act,lvl:Math.round(s.lvl),story:s.story,ruled:s.ruled})});
+ if(r.status===503)throw{code:'not_granted'};if(r.status===429)throw{code:'rate_limited'};if(!r.ok)throw{};return r.json()};
+const keep=()=>{};
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+
+// Living face
+const COL=[['#ffe09a','#e8a03a'],['#ffc062','#e06a2c'],['#ff9a52','#cf3f22'],['#ff7a52','#a81f1c'],['#ff5a48','#7a0e16']].map(p=>p.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))));
+const mix=(v,k)=>{const i=Math.min(3,Math.floor(v-1)),t=v-1-i;return`rgb(${COL[i][k].map((c,j)=>Math.round(c+(COL[i+1][k][j]-c)*t))})`};
+let cur=2,lx=0,ly=0,tx=0,ty=0,blink=0,col=0;
+const draw=t=>{const target=busy?2.5:s.lvl;cur=still.matches?target:cur+(target-cur)*.14;const m=(cur-1)/4;lx+=(tx-lx)*.12;ly+=(ty-ly)*.12;
+ const N=72,P=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2,r=122+Math.sin(a*3+t*.0011)*(2+m*2)+Math.sin(a*5-t*.0016)*(1.5+m*3)+Math.sin(a*12+t*.006)*m*m*7;P.push((150+Math.cos(a)*r).toFixed(1)+' '+(150+Math.sin(a)*r).toFixed(1))}
+ $('blob').setAttribute('d','M'+P.join('L')+'Z');
+ const sh=still.matches?0:Math.sin(t*.06)*Math.max(0,m-.7)*7,look=busy?Math.sin(t*.003)*12:lx;
+ $('face').setAttribute('transform',`translate(${look+sh} ${ly})`);
+ const e=t<blink+130&&t>blink?.1:1-m*.22;if(t>blink+130)blink=t+2200+Math.random()*2600;$('eyes').setAttribute('transform',`translate(0 ${145*(1-e)}) scale(1 ${e})`);
+ const o=108-m*2,n=108+m*17;$('bl').setAttribute('d',`M88 ${o-m*6}L134 ${n-4}`);$('br').setAttribute('d',`M212 ${o-m*6}L166 ${n-4}`);
+ const y=202+m*6;$('mouth').setAttribute('d',`M${118-m*6} ${y}Q150 ${y+6-m*38} ${182+m*6} ${y}`);
+ if(Math.abs(col-cur)>.004){col=cur;const r=document.documentElement.style;r.setProperty('--a',mix(cur,0));r.setProperty('--b',mix(cur,1))}};
+const loop=t=>{draw(t);if(!still.matches)requestAnimationFrame(loop)};
+const pop=()=>{const p=$('stage');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')};
+const level=v=>{s.lvl=Math.max(1,Math.min(5,v));$('lvl').value=s.lvl;const t=LV[Math.round(s.lvl)];if($('lvlt').textContent!==t)$('lvlt').textContent=t;if(still.matches)draw(0);keep()};
+addEventListener('pointermove',e=>{const b=$('orb').getBoundingClientRect(),dx=e.clientX-b.x-b.width/2,dy=e.clientY-b.y-b.height/2,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/220)*15;tx=dx/d*k;ty=dy/d*k*.7});
+let od=null;$('orb').onpointerdown=e=>{pop();od={x:e.clientX,v:s.lvl};if(s.step===0)$('orb').setPointerCapture(e.pointerId)};
+$('orb').onpointermove=e=>{if(od&&s.step===0)level(od.v+(e.clientX-od.x)/50)};$('orb').onpointerup=$('orb').onpointercancel=()=>od=null;
+$('lvl').oninput=e=>level(+e.target.value);
+
+// Steps
+const go=(n,focus=true)=>{s.step=n;all('.step').forEach(x=>x.hidden=+x.dataset.s!==n);all('#bar i').forEach((x,i)=>x.classList.toggle('on',i<n));$('back').hidden=!n;$('app').classList.toggle('small',n>0);$('msg').textContent='';if(focus){scrollTo(0,0);document.querySelector(`[data-s="${n}"] :is(h1,h2)`).focus({preventScroll:true});pop()}keep()};
+const chips=(id,arr,on,pick)=>$(id).replaceChildren(...arr.map(t=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',on(t));b.onclick=()=>{pick(t);pop();for(const c of $(id).children)c.setAttribute('aria-pressed',on(c.textContent));keep()};return b}));
+const form=()=>{chips('who',WHO,t=>s.who===t,t=>s.who=s.who===t?'':t);chips('act',ACT,t=>s.act.includes(t),t=>s.act=s.act.includes(t)?s.act.filter(x=>x!==t):[...s.act,t]);$('story').value=s.story;level(s.lvl)};
+all('.next').forEach(b=>b.onclick=()=>go(s.step+1));$('back').onclick=()=>{if(!busy)go(s.step-1)};
+$('story').oninput=e=>{s.story=e.target.value;keep()};
+
+// Cards
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const RANK={likely:3,possible:2,'long shot':1};
+const deck=()=>{const R=s.res.reasons,left=R.map((x,i)=>i).slice(s.done.length);
+ $('play').hidden=!left.length;$('done').hidden=!!left.length;$('undo').hidden=!s.done.length;
+ $('deck').replaceChildren(...left.slice(0,3).map((i,d)=>{const x=R[i],c=el('article','c'),n=RANK[x.likelihood]||2,l=el('div','like');l.append(el('span','',['','Long shot','Possible','Likely'][n]),...[1,2,3].map(k=>el('i',k<=n?'f':'')));
+  c.append(l,el('h3','',x.reason));if(x.clue)c.append(el('p','dim',x.clue));if(x.ask)c.append(el('p','ask','Ask: '+x.ask));c.append(el('span','tag'));
+  c.style.zIndex=3-d;c.style.transform=`translateY(${d*13}px) scale(${1-d*.045})`;if(d){c.setAttribute('aria-hidden','true');c.style.filter=`brightness(${1-d*.2})`}else drag(c);return c}));
+ if(!left.length){const y=s.done.map((v,i)=>v?i:-1).filter(i=>i>=0);$('dt').textContent=y.length?'Worth asking about':'None of these fit';$('dl').replaceChildren(...y.map(i=>{const li=el('li');li.append(el('b','',R[i].reason),el('span','dim',R[i].ask));return li}));$('again').hidden=!!s.res.basic||y.length===R.length}};
+let fly=false;
+const choose=y=>{const c=$('deck').firstChild;if(!c||fly)return;fly=true;c.classList.remove('drag');c.style.transform=`translate(${y?130:-130}%,20px) rotate(${y?18:-18}deg)`;c.style.opacity=0;pop();setTimeout(()=>{fly=false;s.done.push(y);deck();keep()},still.matches?0:240)};
+const drag=c=>{let x=null,dx=0;const tag=c.querySelector('.tag');c.onpointerdown=e=>{if(fly)return;x=e.clientX;dx=0;c.classList.add('drag');c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(x===null)return;dx=e.clientX-x;c.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;tag.textContent=dx>0?'Could be':'Not this';tag.style.opacity=Math.min(1,Math.abs(dx)/80)};
+ const end=ok=>{if(x===null)return;x=null;c.classList.remove('drag');if(ok&&Math.abs(dx)>85)choose(dx>0);else{c.style.transform='';tag.style.opacity=0}};c.onpointerup=()=>end(true);c.onpointercancel=()=>end(false)};
+$('yes').onclick=()=>choose(true);$('nope').onclick=()=>choose(false);$('undo').onclick=()=>{if(fly)return;s.done.pop();deck();keep()};
+addEventListener('keydown',e=>{if(s.step===4&&!busy&&!$('play').hidden&&/^Arrow(Left|Right)$/.test(e.key))choose(e.key==='ArrowRight')});
+const show=()=>{const r=s.res;if(!r)return;$('safe').hidden=!r.safety;$('safe').textContent=r.safety||'';$('sum').textContent=r.summary;
+ $('src').textContent=r.basic?'General reasons from a built-in list, because Claude isn\'t available here. They don\'t take your story into account.':'';$('src').hidden=!r.basic;
+ $('other').hidden=!r.notYou;$('ot').textContent=r.notYou||'';$('say').textContent=r.message;$('avoid').textContent=r.avoid;$('msg2').textContent='';deck()};
+
+const BASIC=[
+ ['You forgot something that mattered to them','A date, a promise, a favour or a plan.','Did I forget something you were counting on?',['Short replies','Says "I\'m fine"','Cold in person']],
+ ['Something you said landed badly','A joke, a tone or a comment in front of others.','Did something I said bother you?',['Sarcastic','Cold in person','Avoiding me']],
+ ['They feel ignored','Slow replies, being on your phone, cancelled plans.','Have I not been around enough lately?',['Not replying','Short replies','Sarcastic']],
+ ['They feel they are doing more than their share','Chores, planning or work that nobody noticed.','Is there something you have been handling alone?',['Snapping at me','Sarcastic','Says "I\'m fine"']],
+ ['They told you before and nothing changed','Repeated small things can add up to a big reaction.','Is this something you have already raised with me?',['Told me they\'re upset','Snapping at me','Avoiding me']],
+ ['They heard something from someone else','Finding out second-hand often hurts more than the news.','Did you hear something you wish I had told you?',['Not replying','Avoiding me']]];
+const basic=()=>{const l=BASIC.map(b=>({b,n:b[3].filter(a=>s.act.includes(a)).length})).sort((a,b)=>b.n-a.n).slice(0,4);
+ return{basic:true,summary:'Common reasons people get upset',reasons:l.map(({b,n})=>({reason:b[0],clue:b[1],ask:b[2],likelihood:n?'possible':'long shot'})),notYou:'Bad sleep, stress at work or family worries can look a lot like being mad at you.',message:'Hey, you seem a bit off with me and I don\'t want to guess. Did I do something? I\'d like to hear it.',avoid:'"Calm down", "you\'re overreacting", or asking over and over if they are mad.'}};
+
+
+const run=async()=>{if(busy)return;busy=true;const m=s.step===4?$('msg2'):$('msg');$('go').disabled=$('again').disabled=true;m.textContent='Thinking it through…';$('app').classList.add('think');
+ let err='';try{const r=await ask();
+   if(!r||!Array.isArray(r.reasons)||!r.reasons.length)throw{};
+   const t=v=>typeof v==='string'?v:'';
+   s.res={summary:t(r.summary)||'Here is what it could be',safety:t(r.safety),notYou:t(r.notYou),message:t(r.message),avoid:t(r.avoid),reasons:r.reasons.slice(0,5).map(x=>({reason:t(x?.reason),likelihood:t(x?.likelihood).toLowerCase(),clue:t(x?.clue),ask:t(x?.ask)}))};
+  s.done=[]}
+ catch(e){if(e?.code==='not_granted'){s.res=basic();s.done=[]}else err=e?.code==='rate_limited'?'Claude is busy or you have hit a limit. Wait a little and try again.':'That didn\'t work. Please try again.'}
+ busy=false;$('go').disabled=$('again').disabled=false;$('app').classList.remove('think');m.textContent=err;if(!err){show();go(4)}};
+$('go').onclick=()=>{if(!s.act.length&&!s.story.trim()){$('msg').textContent='Write a line about what happened, or go back and pick how they are acting.';return}s.ruled=[];run()};
+$('again').onclick=()=>{s.ruled=[...new Set([...s.ruled,...s.res.reasons.filter((x,i)=>!s.done[i]).map(x=>x.reason)])];run()};
+$('ex').onclick=()=>{Object.assign(s,{who:'Friend',act:['Short replies','Says "I\'m fine"'],lvl:3,story:'We had dinner planned on Friday. I cancelled an hour before because I was tired, then posted a story from a bar later that night. Since then I only get "ok" and "sure".'});form();go(3)};
+$('new').onclick=()=>{s=fresh();form();go(0)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('say').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text to copy it'}setTimeout(()=>$('copy').textContent='Copy message',2000)};
+const start=d=>{if(d&&d.act){s={...fresh(),...d};if(d.step==null)s.step=d.res?4:0}if(s.step===4&&!s.res)s.step=3;form();show();go(s.step,false)};
+form();draw(0);requestAnimationFrame(loop);
+start();
+}</script></body></html>
