@@ -72,7 +72,7 @@ textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radiu
 <div><h3>Best avoided right now</h3><p class="dim" id="avoid" style="margin-top:6px"></p></div><div id="other"><h3>It might not be about you</h3><p class="dim" id="ot" style="margin-top:6px"></p></div>
 <p class="fine">These are guesses from your side of the story. Only they know the real reason, so ask before you apologise for the wrong thing.</p><div><button class="link" id="new">Start over</button></div></div>
 </section></main>
-<footer class="fine" style="grid-column:1/-1;padding-top:24px;text-align:center">Created by <b style="color:var(--ink);font-weight:600">Pranay Ninawe</b></footer></div>
+<footer class="fine" style="grid-column:1/-1;padding-top:24px;text-align:center">Created by <b style="color:var(--ink);font-weight:600">Pranay Ninawe</b> <button type="button" class="alink" popovertarget="aboutapp">About this app</button></footer></div>
 
 <script>{
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
@@ -161,4 +161,36 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('say').tex
 const start=d=>{if(d&&d.act){s={...fresh(),...d};if(d.step==null)s.step=d.res?4:0}if(s.step===4&&!s.res)s.step=3;form();show();go(s.step,false)};
 form();draw(0);requestAnimationFrame(loop);
 start();
-}</script></body></html>
+}</script><!-- About page. Opens without any script, through the popover attribute. -->
+<style>
+.abtn{all:unset;pointer-events:auto;box-sizing:border-box;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;color:inherit;flex:none}.abtn svg{display:block}
+.alink{all:unset;box-sizing:border-box;display:inline-block;cursor:pointer;margin-left:12px;padding:10px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.abtn:focus-visible,.alink:focus-visible,#aboutapp button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+html:has(#aboutapp:popover-open){overflow:hidden}
+#aboutapp{--ab:#1f0d0a;--ai:#fff3ea;--am:#d0a99d;--al:#55302a;--cov:radial-gradient(120% 130% at 20% 0,#ffc062,#e06a2c 75%);--coi:#210a06;--num:#ffc062;--nui:#210a06;--hf:"Schibsted Grotesk",system-ui,sans-serif;--hw:800;--hs:clamp(38px,11vw,56px);box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(640px,100%);max-width:none;height:100dvh;max-height:none;padding:0;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ab);color:var(--ai);text-align:left;text-shadow:none;line-height:1.55;font-size:17px;z-index:99}
+#aboutapp::backdrop{background:#000a}
+#aboutapp *{box-sizing:border-box}
+#aboutapp .x{all:unset;border:1px solid var(--al);box-sizing:border-box;position:sticky;top:max(12px,env(safe-area-inset-top));z-index:2;float:right;margin:12px 14px -56px 0;width:44px;height:44px;border-radius:50%;background:var(--ab);color:var(--ai);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px #0003}
+#aboutapp .cover{background:var(--cov);color:var(--coi);padding:max(72px,calc(env(safe-area-inset-top) + 60px)) 24px 30px}
+#aboutapp .cover h2{margin:0;padding-right:20px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:var(--hs);line-height:1;letter-spacing:-.02em;text-align:left;text-wrap:balance}
+#aboutapp .cover p{margin:16px 0 0;max-width:34ch;color:inherit;font-size:20px;line-height:1.4;font-weight:500}
+#aboutapp .txt{padding:8px 24px 44px}
+#aboutapp h3{margin:28px 0 6px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:26px;line-height:1.15;letter-spacing:-.01em}
+#aboutapp .txt p{margin:0;max-width:60ch;color:inherit;font-size:17px;line-height:1.55}
+#aboutapp ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+#aboutapp li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:0 14px;margin:0;padding:14px 0;border-top:1px solid var(--al);max-width:none}#aboutapp li:first-child{border-top:0}
+#aboutapp li::before{content:counter(s);grid-row:1/3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--num);color:var(--nui);font-weight:700;font-size:17px;line-height:1}
+#aboutapp li strong{font-weight:650;font-size:18px}#aboutapp li span{grid-column:2;color:var(--am);display:block}#aboutapp li b{color:var(--ai);font-weight:600}
+#aboutapp .txt .small{margin-top:10px;color:var(--am);font-size:16px}#aboutapp .small b{color:var(--ai)}#aboutapp .txt .sig{margin-top:30px;padding-top:18px;border-top:1px solid var(--al);color:var(--am)}#aboutapp .sig b{color:var(--ai)}
+@media(min-width:700px){#aboutapp{height:fit-content;max-height:88vh;border-radius:22px}}
+@media(prefers-reduced-motion:no-preference){#aboutapp:popover-open{animation:abin .28s cubic-bezier(.2,.8,.2,1)}@keyframes abin{from{opacity:0;transform:translateY(18px)}}}
+
+</style>
+<div id="aboutapp" popover role="dialog" aria-labelledby="aboutapp-t"><button type="button" class="x" popovertarget="aboutapp" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="cover"><h2 id="aboutapp-t">Why are they mad?</h2><p>Someone is upset with you and you don’t know why. This helps you find possible reasons, and the words to ask.</p></div>
+<div class="txt"><h3>Why we built it</h3><p>Everyone knows the moment: a short reply, a cold look, and no idea what you did. We built this to help you think it through calmly before you say something that makes it worse.</p>
+<h3>The problem it solves</h3><p>When you’re worried, it’s easy to guess wrong or say nothing. The app looks at the situation from their side, suggests what might be behind it and helps you start the conversation.</p>
+<h3>How to use it</h3><ol><li><strong>Show how mad they seem</strong><span>Drag the face from annoyed to furious.</span></li><li><strong>Tell what happened</strong><span>Say who it is, how they’re acting and what happened lately.</span></li><li><strong>Go through the reasons</strong><span>Swipe through the possible reasons and keep the ones that could fit.</span></li><li><strong>Reach out</strong><span>Use the suggested message as a start, and change it so it sounds like you.</span></li></ol>
+<h3>Good to know</h3><p class="small">These are guesses. Only the other person knows the real reason, so ask them. What you write is sent to an AI model, Claude, to find the reasons, so leave out names and private details. This app doesn’t save it.</p>
+<p class="sig">Created by <b>Pranay Ninawe</b></p></div></div>
+</body></html>
